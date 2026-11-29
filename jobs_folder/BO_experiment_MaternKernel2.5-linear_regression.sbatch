@@ -2,8 +2,8 @@
 
 #SBATCH --job-name=MaternKernel2.5-LinearRegression
 #SBATCH --time=10:00:00
-#SBATCH --mem=32G
-#SBATCH --cpus-per-task=4
+#SBATCH --mem=64G
+#SBATCH --cpus-per-task=6
 #SBATCH --array=0-8%9
 #SBATCH --output=logs/%x_%A_%a.out
 #SBATCH --error=logs/%x_%A_%a.err
