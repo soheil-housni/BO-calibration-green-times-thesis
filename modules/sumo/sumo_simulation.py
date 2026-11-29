@@ -46,11 +46,13 @@ class SumoSimulation():
                 program = traci.trafficlight.getAllProgramLogics(tl)
                 program_used=traci.trafficlight.getProgram(tl)
 
-            
+            traci.simulationStep(61200)
+            """
             while (
                 traci.simulation.getMinExpectedNumber() > 0
             ):
                 traci.simulationStep()
+            """
 
         except Exception as e:
             print(f"Erreur SUMO/TraCI : {e}")
