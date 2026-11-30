@@ -12,3 +12,4 @@ from .creation_agg_dataset import create_agg_dataset
 from .creation_gt_dataset import create_gt_dataset
 from .creation_initial_tl_df import create_initial_tl_df
 from .extract_routes_green_times import ExtractRoutesGreenTimes
+from .upper_bounds import get_upper_bounds

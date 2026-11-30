@@ -1,7 +1,7 @@
 import torch
 import pandas as pd
 import numpy as np
-from modules.sumo import ErrorFunctionRouteVersion,TLIncomingCorridors,update_green_times,SumoSimulation,create_initial_tl_df
+from modules.sumo import ErrorFunctionRouteVersion,TLIncomingCorridors,update_green_times,SumoSimulation,create_initial_tl_df,get_upper_bounds
 from modules.bo import InitialSamples
 import ast
 import argparse
@@ -79,6 +79,7 @@ def generate_initial_samples(id_init_sample):
 
     gt_additional_xml="ingolstadt7/additional.gt_scenario.xml"
     initial_tl_df=create_initial_tl_df(gt_additional_xml)
+    initial_tl_df=initial_tl_df.sort_values(by=["tl","state"])
 
     tl_ids = np.sort(initial_tl_df["tl"].unique())
 
@@ -87,14 +88,17 @@ def generate_initial_samples(id_init_sample):
     df_gt=df_gt.sort_values(by="route_id")
 
 
-    low_bound = 5
-    up_bound = 74
     device = torch.device("cuda:3" if torch.cuda.is_available() else "cpu")
     dtype = torch.double
 
-    x_bounds = torch.tensor([[low_bound]*x_dim,
-                        [up_bound]*(x_dim-1)+[50]], 
-                        device=device, dtype=dtype)
+
+    lower_bounds=[5]*x_dim
+    upper_bounds=get_upper_bounds(initial_tl_df)
+    x_bounds=torch.tensor(
+        [lower_bounds,
+        upper_bounds],
+        dtype=dtype
+    )
 
     sumo_simulator=SumoSimulation(
         cfg_file=cfg_file,

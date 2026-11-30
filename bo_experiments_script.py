@@ -1,4 +1,4 @@
-from modules.sumo import ErrorFunctionRouteVersion,TLIncomingCorridors,update_green_times,SumoSimulation,create_initial_tl_df
+from modules.sumo import ErrorFunctionRouteVersion,TLIncomingCorridors,update_green_times,SumoSimulation,create_initial_tl_df,get_upper_bounds
 from modules.gp import UpdatedFAFunctionLinearRegresion,InitializeGPModel
 from modules.bo import InitialSamples,Optimization,BOLoop
 import pandas as pd
@@ -81,18 +81,22 @@ def run_bo(kernel_name,mean_name,id_init_sample,rs):
 
     gt_additional_xml="ingolstadt7/additional.gt_scenario.xml"
     initial_tl_df=create_initial_tl_df(gt_additional_xml)
+    initial_tl_df=initial_tl_df.sort_values(by=["tl","state"])
 
     tl_ids = np.sort(initial_tl_df["tl"].unique())
 
-
-    low_bound = 5
-    up_bound = 74
     device = torch.device("cuda:3" if torch.cuda.is_available() else "cpu")
     dtype = torch.double
 
-    x_bounds = torch.tensor([[low_bound]*x_dim,
-                        [up_bound]*(x_dim-1)+[50]], 
-                        device=device, dtype=dtype)
+
+    lower_bounds=[5]*x_dim
+    upper_bounds=get_upper_bounds(initial_tl_df)
+    x_bounds=torch.tensor(
+        [lower_bounds,
+        upper_bounds],
+        dtype=dtype
+    )
+    
 
     annotation=f"nu_2.5_route_error_route_file_original_is{id_init_sample}"
     cfg_file, additional_xml = prepare_sumo_files(kernel_name=kernel_name,mean_name=mean_name,annotation=annotation,rs=rs)
