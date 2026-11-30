@@ -73,7 +73,7 @@ class ErrorFunctionRouteVersion():
                       num_replications,
                       travel_time=False,
                       demand_scaling_factor=None,
-                      num_workers=1):
+                      num_workers=5):
 
         update_green_times(g_vec=g_vec,additional_xml=self.additional_xml,tl_ids_set=self.tl_ids,initial_tl_df=self.initial_tl_df)
         shutil.copy(self.additional_xml, f'{self.output_dir}{epoch_index}_copy_additional.xml')
