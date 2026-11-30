@@ -49,18 +49,32 @@ class Linear_Regression(Kernel):
         x2_init_unormalized=unnormalize(x2_init,self.bounds)
         x2_init_unormalized=x2_init_unormalized.to(torch.double)
 
+        print("Orignal y train mean :")
+        print(self.Y_train_mean)
+
         Y_train_mean=-self.Y_train_mean
-        Y_train_std=-self.Y_train_std
+        print("minus y train mean :")
+        print(Y_train_mean)
+
+        print("Orignal y train std :")
+        print(self.Y_train_std)
+        Y_train_std=self.Y_train_std
 
         fA_x1=self.fA_function.fA(x1_init_unormalized)
+        print("Original fa x1 :")
+        print(fA_x1)
         fA_x1=fA_x1.to(torch.double)
         fA_x1=(fA_x1-Y_train_mean)/Y_train_std
         fA_x1=fA_x1.to(torch.double)
 
         fA_x2=self.fA_function.fA(x2_init_unormalized)
+        print("Original fa x2 :")
+        print(fA_x2)
         fA_x2=fA_x2.to(torch.double)
         fA_x2=(fA_x2-Y_train_mean)/Y_train_std
         fA_x2=fA_x2.to(torch.double)
+
+        print("--------------------------------------------------")
 
         fA_distance = self.covar_dist(fA_x1.div(self.fA_lengthscale), fA_x2.div(self.fA_lengthscale), diag=diag, **params)
         fA_distance=fA_distance.to(torch.double)
@@ -132,19 +146,34 @@ class Only_fA_Linear_Regression(Kernel):
         x2_init_unormalized=unnormalize(x2_init,self.bounds)
         x2_init_unormalized=x2_init_unormalized.to(torch.double)
 
+        print("Orignal y train mean :")
+        print(self.Y_train_mean)
+
         Y_train_mean=-self.Y_train_mean
-        Y_train_std=-self.Y_train_std
+        print("minus y train mean :")
+        print(Y_train_mean)
+
+        print("Orignal y train std :")
+        print(self.Y_train_std)
+        
+        Y_train_std=self.Y_train_std
         
 
         fA_x1=self.fA_function.fA(x1_init_unormalized)
+        print("Original fa x1 :")
+        print(fA_x1)
         fA_x1=fA_x1.to(torch.double)
         fA_x1=(fA_x1-Y_train_mean)/Y_train_std
         fA_x1=fA_x1.to(torch.double)
 
         fA_x2=self.fA_function.fA(x2_init_unormalized)
+        print("Original fa x2 :")
+        print(fA_x2)
         fA_x2=fA_x2.to(torch.double)
         fA_x2=(fA_x2-Y_train_mean)/Y_train_std
         fA_x2=fA_x2.to(torch.double)
+
+        print("--------------------------------------------------")
 
         
 
