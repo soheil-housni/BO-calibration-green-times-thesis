@@ -42,6 +42,12 @@ class Linear_Regression(Kernel):
         x1_init=x1_init.to(torch.double)
         x2_init=x2_init.to(torch.double)
 
+        print("x1_init : ")
+        print(x1_init)
+
+        print("x2 init :")
+        print(x2_init)
+
 
         x1_init_unormalized=unnormalize(x1_init,self.bounds)
         x1_init_unormalized=x1_init_unormalized.to(torch.double)
@@ -144,6 +150,12 @@ class Only_fA_Linear_Regression(Kernel):
     def forward(self, x1_init, x2_init, diag=False, **params):
         x1_init=x1_init.to(torch.double)
         x2_init=x2_init.to(torch.double)
+
+        print("x1_init : ")
+        print(x1_init)
+
+        print("x2 init :")
+        print(x2_init)
 
         x1_init_unormalized=unnormalize(x1_init,self.bounds)
         x1_init_unormalized=x1_init_unormalized.to(torch.double)
