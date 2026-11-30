@@ -100,7 +100,12 @@ class Linear_Regression(Kernel):
             fA_custom_component=fA_constant_component * fA_exp_component
             x_component=x_constant_component*x_exp_component
 
-            return x_component*fA_custom_component
+            result=x_component*fA_custom_component
+
+            print("Kernel matrix :")
+            print(result)
+
+            return result
 
         if self.rbf:
             fA_custom_component=torch.exp((-fA_distance**2)/2)
@@ -193,6 +198,9 @@ class Only_fA_Linear_Regression(Kernel):
 
 
             fA_custom_component=fA_constant_component * fA_exp_component
+
+            print("Kernel matrix :")
+            print(fA_custom_component)
 
             return fA_custom_component
 

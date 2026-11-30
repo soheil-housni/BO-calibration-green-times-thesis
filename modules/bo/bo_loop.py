@@ -143,6 +143,7 @@ class BOLoop():
 
                     print("Fitting failed:")
                     print(type(e).__name__, str(e))
+                    
                     traceback.print_exc()
                     raise RuntimeError("Could not fit the GP model") from e
                 

@@ -1,7 +1,6 @@
 import numpy as np
 import sumolib
 import pandas as pd
-from src.green_time_functions import update_green_time_dict
 import torch
 
 
