@@ -125,7 +125,8 @@ def generate_initial_samples(id_init_sample):
 
     initial_sampler=InitialSamples(
         objective_function=error_function,
-        dtype=dtype
+        dtype=dtype,
+        initial_tl_df=initial_tl_df
     )
 
 

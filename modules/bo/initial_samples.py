@@ -12,11 +12,13 @@ import pandas as pd
 class InitialSamples():
     def __init__(self,
                  dtype,
-                 objective_function
+                 objective_function,
+                 initial_tl_df
                  ):
         
         self.dtype=dtype
         self.objective_function=objective_function
+        self.initial_tl_df=initial_tl_df
 
 
     def get_initial_sample(self,
@@ -50,7 +52,7 @@ class InitialSamples():
             while not feasibility_bool:
                 norm_x = sobol.draw(1).to(dtype=self.dtype)[0]
                 x = unnormalize(norm_x, x_bounds)
-                feasibility_bool = check_feasibility(x.cpu().detach().numpy())
+                feasibility_bool = check_feasibility(g_vec=x.cpu().detach().numpy(),initial_tl_df=self.initial_tl_df)
             init_X.append(x)
         init_X=torch.stack(init_X,dim=0)
         return init_X
