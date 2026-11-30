@@ -75,6 +75,8 @@ logs/*
 hp_logs/*
 hp_logs/
 
+test_nb.ipynb
+
 *.travel_times.csv
 initial_output/*
 initial_samples/*
