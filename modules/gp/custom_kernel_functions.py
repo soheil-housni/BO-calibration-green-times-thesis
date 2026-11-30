@@ -88,6 +88,16 @@ class Linear_Regression(Kernel):
         x_distance=self.covar_dist(x1_init.div(self.lengthscale),x2_init.div(self.lengthscale))
         x_distance=x_distance.to(torch.double)
 
+
+        print("fA_distance shape:", fA_distance.shape)
+        print("x_distance shape:", x_distance.shape)
+
+        print("fA_distance:")
+        print(fA_distance)
+
+        print("x_distance:")
+        print(x_distance)
+
         if self.nu:
             fA_exp_component = torch.exp(-math.sqrt(self.nu * 2) * fA_distance)
             x_exp_component = torch.exp(-math.sqrt(self.nu * 2) * x_distance)

@@ -163,7 +163,7 @@ class BOLoop():
                 if not check_feasibility(new_x.cpu().detach().numpy().reshape(-1)):
                     print('*** BO optimal point is not feasible, replacing w/ a randomly sampled point')
                     is_feasible = False
-                    sobol = SobolEngine(self.x_dim, scramble=True,seed=rs)
+                    sobol = SobolEngine(self.x_dim, scramble=True,seed=rs+5)
                     while not is_feasible:
                         x1 = sobol.draw(1).to(dtype=self.dtype)
                         # map the normalized into the original parameter space
@@ -172,6 +172,20 @@ class BOLoop():
                             is_feasible = True                        
 
                 train_new_x=new_x.cpu().detach().numpy().reshape(-1)
+
+                distances = torch.cdist(
+                    normalize(new_x, self.bounds),
+                    train_X_norm
+                )
+
+                min_dist, min_idx = distances.min(dim=1)
+
+                print("Minimum distance to train_X:", min_dist.item())
+                print("Closest training point:", min_idx.item())
+
+                if min_dist.item() < 1e-8:
+                    raise ValueError("BO selected an already evaluated point")
+
                 print("New sampled x :")
                 print(train_new_x)
                 new_obj = self.objective_function.compute_error(g_vec=train_new_x,epoch_index=epoch_index,num_replications=num_replications,demand_scaling_factor=demand_scaling_factor)
@@ -187,4 +201,5 @@ class BOLoop():
             else:
                 torch.save(hyperparams_dict,f"./hp_logs/hp_dict_{kernel_name}_{annotation}_restart{rs}.pt")
                 df.to_csv(f'BO_final_output/BO_df_{kernel_name}_{annotation}_restart{rs}.csv', index=None)
+
                 

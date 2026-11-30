@@ -1,15 +1,12 @@
-from .old_green_time_functions import map_to_all_green_times
 import numpy as np
+import pandas as pd
+from .green_time_functions import update_green_time_df
 
-def check_feasibility(g_vec):
-        # round down to nearest integer
-        g_vec_rounded = [int(np.floor(elem)) for elem in g_vec]
 
-        # infer the green times of the other signal phases that depend on the decision variables
-        g_all = map_to_all_green_times(g_vec_rounded)
+def check_feasibility(g_vec,initial_tl_df):
 
-        print("G_ALL :")
-        print(g_all)
-
-        # boolean indicating whether any green phase is non-positive
-        return len(np.where(np.array(g_all)<=0)[0])==0
+    tl_df_updated,g_vec_all,complete_tl_df_updated,complete_g_vec_all=update_green_time_df(g_vec,initial_tl_df)
+    print("G_VEC ALL :")
+    print(g_vec_all)
+    return np.all(g_vec_all > 0)
+    
