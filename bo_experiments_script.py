@@ -161,7 +161,8 @@ def run_bo(kernel_name,mean_name,id_init_sample,rs):
                     x_dim=x_dim,
                     loss_scale=scaling_loss_factor,
                     output_dir=output_dir,
-                    bounds=x_bounds)
+                    bounds=x_bounds,
+                    initial_tl_df=initial_tl_df)
     
     bo_loop.run_loop(kernel_name=kernel_name,
                         mean_name=mean_name,

@@ -21,7 +21,8 @@ class BOLoop():
                  optimizer,
                  dtype,
                  x_dim,
-                 loss_scale
+                 loss_scale,
+                 initial_tl_df
                  ):
         
         self.niter=niter
@@ -34,6 +35,7 @@ class BOLoop():
         self.dtype=dtype
         self.x_dim=x_dim
         self.loss_scale=loss_scale
+        self.initial_tl_df=initial_tl_df
     
     def run_loop(self,
                  kernel_name,
@@ -160,7 +162,7 @@ class BOLoop():
                 print(new_x)
                 print("------------------------------")
                 # if the new observation is not feasible, then replace w/ a randomly sampled point
-                if not check_feasibility(new_x.cpu().detach().numpy().reshape(-1)):
+                if not check_feasibility(g_vec=new_x.cpu().detach().numpy().reshape(-1),initial_tl_df=self.initial_tl_df):
                     print('*** BO optimal point is not feasible, replacing w/ a randomly sampled point')
                     is_feasible = False
                     sobol = SobolEngine(self.x_dim, scramble=True,seed=rs+5)
@@ -168,7 +170,7 @@ class BOLoop():
                         x1 = sobol.draw(1).to(dtype=self.dtype)
                         # map the normalized into the original parameter space
                         new_x = unnormalize(x1, self.bounds)
-                        if check_feasibility(new_x.cpu().detach().numpy().reshape(-1)):
+                        if check_feasibility(g_vec=new_x.cpu().detach().numpy().reshape(-1),initial_tl_df=self.initial_tl_df):
                             is_feasible = True                        
 
                 train_new_x=new_x.cpu().detach().numpy().reshape(-1)
