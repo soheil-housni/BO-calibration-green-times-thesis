@@ -2,6 +2,7 @@
 
 #SBATCH --job-name=LinearRegression-LinearRegression
 #SBATCH --time=10:00:00
+#SBATCH --array=0-8%9
 #SBATCH --mem=64G
 #SBATCH --cpus-per-task=6
 #SBATCH --output=logs/%x_%A_%a.out
@@ -26,4 +27,4 @@ echo "SUMO : $(which sumo)"
 sumo --version
 
 
-python -u bo_experiments_script.py --kernel_name "linear_regression" --mean_name "linear_regression" --experiment_id 8
+python -u bo_experiments_script.py --kernel_name "linear_regression" --mean_name "linear_regression" --experiment_id $SLURM_ARRAY_TASK_ID
