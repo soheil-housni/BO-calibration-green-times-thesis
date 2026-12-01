@@ -69,6 +69,7 @@ class Linear_Regression(Kernel):
         fA_x1=self.fA_function.fA(x1_init_unormalized)
         print("Original fa x1 :")
         print(fA_x1)
+        print(fA_x1.shape)
         fA_x1=fA_x1.to(torch.double)
         fA_x1=(fA_x1-Y_train_mean)/Y_train_std
         fA_x1=fA_x1.to(torch.double)
@@ -76,6 +77,7 @@ class Linear_Regression(Kernel):
         fA_x2=self.fA_function.fA(x2_init_unormalized)
         print("Original fa x2 :")
         print(fA_x2)
+        print(fA_x2.shape)
         fA_x2=fA_x2.to(torch.double)
         fA_x2=(fA_x2-Y_train_mean)/Y_train_std
         fA_x2=fA_x2.to(torch.double)
@@ -121,6 +123,9 @@ class Linear_Regression(Kernel):
             print("Kernel matrix :")
             print(result)
 
+            print("Shape kernel matrix :")
+            print(result.shape)
+
             return result
 
         if self.rbf:
@@ -160,6 +165,11 @@ class Only_fA_Linear_Regression(Kernel):
     def forward(self, x1_init, x2_init, diag=False, **params):
         x1_init=x1_init.to(torch.double)
         x2_init=x2_init.to(torch.double)
+
+        print("shape x1 :")
+        print(x1_init.shape)
+        print("shape x2 :")
+        print(x2_init.shape)
 
         print("x1_init : ")
         print(x1_init)
