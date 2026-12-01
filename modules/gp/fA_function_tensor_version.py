@@ -29,17 +29,13 @@ class UpdatedFAFunctionLinearRegresion():
         self.routes_green_time_extractor=ExtractRoutesGreenTimes(df_gt=self.df_gt,
                                                         net_file=self.net_file,
                                                         initial_tl_df=self.initial_tl_df)
-        
-
-
-
 
     def fA(self, x_init):
             self.route_traveltimes_true_values=torch.tensor(self.df_gt["route_average_traveltime"].values,dtype=self.dtype).reshape(*([1]*(x_init.ndim-1)),-1)
             self.route_weights=torch.tensor(self.df_gt["route_weight"].values,dtype=self.dtype).reshape(*([1]*(x_init.ndim-1)),-1)
             predictors=self.predictors_generation(x_init)
             predicted_route_traveltime_values=self.extract_route_traveltime(x_init,predictors)
-            route_mse=torch.square((predicted_route_traveltime_values/self.scaling_loss_factor)-(self.route_traveltimes_true_values/self.scaling_loss_factor)).sum(dim=-1,keepdim=True)
+            route_mse=self.route_weights*torch.square((predicted_route_traveltime_values/self.scaling_loss_factor)-(self.route_traveltimes_true_values/self.scaling_loss_factor)).sum(dim=-1,keepdim=True)
             return route_mse
 
     def fA_traveltime(self, x_init):
