@@ -1,0 +1,4 @@
+<edges>
+    <edge id="01_" from="A" to="B" type="urban-default" />
+    <edge id="02_" from="B" to="C" type="urban-default" />
+</edges>
