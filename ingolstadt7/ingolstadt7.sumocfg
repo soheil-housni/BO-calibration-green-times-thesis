@@ -8,13 +8,16 @@
     <begin value="57600"/>
   </time>
          <output>
-                <tripinfo-output value="InTAS7DIM.tripinfo_out_sim.xml"/>
+                <!--
                 <summary-output value="InTAS7DIM.summary_out_sim.xml"/>
+                -->
                 <edgedata-output value="InTAS7DIM.travel_times.xml"/>
                 <fcd-output value="InTAS7DIM.fcd_output.xml"/>  
+                <!--
                 <vehroute-output value="InTAS7DIM.vehroute.xml"/>
                 <vehroute-output.exit-times value="true"/>
-                <vehroute-output.write-unfinished value="true"/>         
+                <vehroute-output.write-unfinished value="true"/>
+                -->     
             </output>
             <step-length value="1.0"/>
 
