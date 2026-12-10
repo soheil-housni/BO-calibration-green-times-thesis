@@ -62,7 +62,7 @@ def prepare_sumo_files(rs,dsf=1.0):
 
 def run_random_sampling(rs,dsf=1.0):
     set_seed(rs)
-    net_xml="./ingolstadt7/ingolstadt.net.xml"
+    net_xml="./ingolstadt7/ingolstadt7.net.xml"
 
     additional_xml_gt="./ingolstadt7/additional.gt_scenario.xml"
     initial_tl_df=create_initial_tl_df(additional_xml_gt)

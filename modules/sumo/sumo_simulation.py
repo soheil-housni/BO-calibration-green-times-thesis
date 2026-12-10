@@ -39,7 +39,7 @@ class SumoSimulation():
         connection_started = False
 
         try:
-            traci.start(command, numRetries=600)
+            traci.start(command, numRetries=1200)
             connection_started = True
             for tl in self.tl_ids:
                 traci.trafficlight.setProgram(tl, "1")
