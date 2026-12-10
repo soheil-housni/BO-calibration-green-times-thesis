@@ -68,7 +68,7 @@ def run_random_sampling(rs,dsf=1.0):
     initial_tl_df=create_initial_tl_df(additional_xml_gt)
     initial_tl_df=initial_tl_df.sort_values(by=["tl","state"])
     df_gt=pd.read_csv(f"./gt_data/df_gt_InTAS7DIM.csv")
-    x_dim=98
+    x_dim=7
     lower_bounds=[5]*x_dim
     upper_bounds=get_upper_bounds(initial_tl_df)
     dtype=torch.double

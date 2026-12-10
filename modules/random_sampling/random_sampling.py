@@ -16,7 +16,7 @@ class RandomSampling():
                  x_bounds,
                  initial_tl_df,
                  output_dir,
-                 x_dim=98,
+                 x_dim=7,
                  dtype=torch.double
                  ):
 
